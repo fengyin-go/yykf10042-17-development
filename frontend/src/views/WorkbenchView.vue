@@ -22,6 +22,10 @@
       </article>
     </div>
 
+    <!-- 联合归档能力按角色嵌入：故障上报页受理档案包/调阅，维修记录页接收补件待办 -->
+    <ArchiveDock v-if="meta.key === 'fault'" mode="fault" />
+    <ArchiveDock v-else-if="meta.key === 'maintenance'" mode="maintenance" />
+
     <p class="status-legend">
       <span v-for="item in statusSummary" :key="item.status" class="legend-item">
         {{ item.status }}：{{ item.count }}
@@ -104,6 +108,7 @@ import {
   runAction as applyAction,
 } from '@/api/backend-service'
 import type { EntryRow } from '@/data/types'
+import ArchiveDock from '@/components/ArchiveDock.vue'
 
 const props = defineProps<{ moduleKey: string }>()
 const meta = moduleMeta(props.moduleKey)
